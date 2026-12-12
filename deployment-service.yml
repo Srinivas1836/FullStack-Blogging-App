@@ -1,20 +1,20 @@
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: bloggingapp-deployment
+  name: blogging-app
 spec:
   selector:
     matchLabels:
-      app: bloggingapp
+      app: blogging-app
   replicas: 2
   template:
     metadata:
       labels:
-        app: bloggingapp
+        app: blogging-app
     spec:
       containers:
         - name: bloggingapp
-          image: adijaiswal/bloggingapp:latest # Updated image to private DockerHub image
+          image: srinivagumma123/blogging-app:latest # Updated image to private DockerHub image
           imagePullPolicy: Always
           ports:
             - containerPort: 8080
@@ -24,10 +24,10 @@ spec:
 apiVersion: v1
 kind: Service
 metadata:
-  name: bloggingapp-ssvc
+  name: blogging-app-ssvc
 spec:
   selector:
-    app: bloggingapp
+    app: blogging-app
   ports:
     - protocol: "TCP"
       port: 80
